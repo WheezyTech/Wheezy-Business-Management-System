@@ -1,0 +1,71 @@
+ROLE: SUPER_ADMIN
+EMAIL: test.super_admin@wbms.test
+PASSWORD: GqDvNb3xCYEAQwc-WhYCtIK3
+
+ROLE: CEO
+EMAIL: test.ceo@wbms.test
+PASSWORD: goRxFjtxhkjwpBItNEhyLOG7
+
+ROLE: COO
+EMAIL: test.coo@wbms.test
+PASSWORD: xBN7mq6eVPtksZzhsVIab0DS
+
+ROLE: HR_MANAGER
+EMAIL: test.hr_manager@wbms.test
+PASSWORD: WjENXFZNJT5IQ__912KSEJj2
+
+ROLE: HR_OFFICER
+EMAIL: test.hr_officer@wbms.test
+PASSWORD: ZnZHcYHXfjeB3Q1_6HIpiAn3
+
+ROLE: FINANCE_MANAGER
+EMAIL: test.finance_manager@wbms.test
+PASSWORD: N1p150sIWpXbXLruaSP2xV7w
+
+ROLE: ACCOUNTANT
+EMAIL: test.accountant@wbms.test
+PASSWORD: ZpEoTZZVaJnux1IXoTbRL6zu
+
+ROLE: PROJECT_MANAGER
+EMAIL: test.project_manager@wbms.test
+PASSWORD: _N8lnwpCecv0ZKYyHDQh4qKf
+
+ROLE: SOFTWARE_ENGINEER
+EMAIL: test.software_engineer@wbms.test
+PASSWORD: bg61yk9ti2FWuyeyIc1VDxet
+
+ROLE: CYBERSECURITY_ANALYST
+EMAIL: test.cybersecurity_analyst@wbms.test
+PASSWORD: 00iI28oB8LAB25bBEJC0ZZod
+
+ROLE: NETWORK_ENGINEER
+EMAIL: test.network_engineer@wbms.test
+PASSWORD: 0e-KfRdKiqzcdGQGdpQ50M2X
+
+ROLE: DATABASE_ADMIN
+EMAIL: test.database_admin@wbms.test
+PASSWORD: eZj-TUdYAT0JKd7WDngUiXYc
+
+ROLE: IT_SUPPORT
+EMAIL: test.it_support@wbms.test
+PASSWORD: voj4pIkbNKqqb2T3Rtt8snvp
+
+ROLE: SALES_MANAGER
+EMAIL: test.sales_manager@wbms.test
+PASSWORD: QfBwvZ0pLgUBF5Bre4CK2pBL
+
+ROLE: SUPPORT_AGENT
+EMAIL: test.support_agent@wbms.test
+PASSWORD: 4M2UcxVCtcci_4YZOma574ay
+
+ROLE: EMPLOYEE
+EMAIL: test.employee@wbms.test
+PASSWORD: Rdf_Xolh1PW1aYDqGmy8pGPy
+
+ROLE: CLIENT_ADMIN
+EMAIL: test.client_admin@wbms.test
+PASSWORD: etq7VUN5F9QJ22cDouGQJ9WA
+
+ROLE: CLIENT_USER
+EMAIL: test.client_user@wbms.test
+PASSWORD: VqGtbA-0QtBYgInKBcCJiHWd
