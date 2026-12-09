@@ -1,0 +1,362 @@
+
+.recruitment-onboarding-page {
+  padding: 24px;
+  color: #172033;
+}
+
+.onboarding-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.onboarding-header h1 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.onboarding-header p,
+.onboarding-modal-header p {
+  color: #64748b;
+  margin: 6px 0 0;
+}
+
+.onboarding-primary-btn,
+.onboarding-secondary-btn,
+.onboarding-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.onboarding-primary-btn {
+  background: #1d4ed8;
+  color: white;
+}
+
+.onboarding-primary-btn:hover {
+  background: #1e40af;
+}
+
+.onboarding-primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.onboarding-secondary-btn,
+.onboarding-refresh-btn {
+  background: white;
+  color: #334155;
+  border-color: #cbd5e1;
+}
+
+.onboarding-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.onboarding-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.onboarding-stat-card svg {
+  width: 25px;
+  height: 25px;
+  color: #2563eb;
+}
+
+.onboarding-stat-card span,
+.onboarding-stat-card strong {
+  display: block;
+}
+
+.onboarding-stat-card span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.onboarding-stat-card strong {
+  margin-top: 4px;
+  font-size: 23px;
+}
+
+.onboarding-eligible-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 17px;
+  margin-bottom: 18px;
+}
+
+.onboarding-eligible-panel h2 {
+  font-size: 15px;
+  margin: 0;
+}
+
+.onboarding-eligible-panel p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 5px 0 0;
+}
+
+.onboarding-eligible-panel > strong {
+  font-size: 23px;
+  color: #1d4ed8;
+}
+
+.onboarding-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.onboarding-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0 12px;
+}
+
+.onboarding-search svg {
+  color: #64748b;
+}
+
+.onboarding-search input {
+  width: 100%;
+  padding: 11px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+}
+
+.onboarding-toolbar select,
+.onboarding-modal input,
+.onboarding-modal select,
+.onboarding-modal textarea {
+  width: 100%;
+  padding: 10px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  color: #172033;
+  box-sizing: border-box;
+}
+
+.onboarding-toolbar > select {
+  width: 170px;
+}
+
+.onboarding-table-container {
+  overflow-x: auto;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.onboarding-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+}
+
+.onboarding-table th,
+.onboarding-table td {
+  padding: 14px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+}
+
+.onboarding-table th {
+  background: #f8fafc;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.onboarding-table td strong {
+  display: block;
+}
+
+.onboarding-notes {
+  max-width: 260px;
+  white-space: normal;
+}
+
+.onboarding-empty {
+  text-align: center !important;
+  padding: 35px !important;
+  color: #64748b;
+}
+
+.onboarding-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.onboarding-status.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.onboarding-status.completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.onboarding-status.cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.onboarding-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+
+.onboarding-alert.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.onboarding-alert.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.onboarding-alert button,
+.onboarding-modal-header button {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+}
+
+.onboarding-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgb(15 23 42 / 55%);
+}
+
+.onboarding-modal {
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 23px;
+  box-sizing: border-box;
+  border-radius: 13px;
+  background: white;
+}
+
+.onboarding-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.onboarding-modal-header h2 {
+  margin: 0;
+}
+
+.onboarding-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.onboarding-modal label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.onboarding-modal label small {
+  color: #64748b;
+  font-weight: 400;
+}
+
+.onboarding-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+@media (max-width: 800px) {
+  .onboarding-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .onboarding-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .onboarding-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .onboarding-toolbar > select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .recruitment-onboarding-page {
+    padding: 14px;
+  }
+
+  .onboarding-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .onboarding-modal {
+    padding: 16px;
+  }
+}

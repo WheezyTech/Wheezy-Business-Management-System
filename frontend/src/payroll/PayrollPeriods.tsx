@@ -1,5 +1,5 @@
 
-import { useEffect, useState, FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Plus, CalendarDays, RefreshCw } from "lucide-react";
 import api from "../lib/api";
 

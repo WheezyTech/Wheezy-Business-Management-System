@@ -1,0 +1,387 @@
+
+.job-offers-page {
+  padding: 24px;
+  color: #172033;
+}
+
+.job-offers-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.job-offers-header h1 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.job-offers-header p,
+.offers-modal-header p {
+  color: #64748b;
+  margin: 6px 0 0;
+}
+
+.offers-primary-btn,
+.offers-secondary-btn,
+.offers-refresh-btn,
+.offers-send-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.offers-primary-btn {
+  background: #1d4ed8;
+  color: white;
+}
+
+.offers-primary-btn:hover {
+  background: #1e40af;
+}
+
+.offers-primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.offers-secondary-btn,
+.offers-refresh-btn {
+  background: white;
+  color: #334155;
+  border-color: #cbd5e1;
+}
+
+.offers-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.offers-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.offers-stat svg {
+  width: 25px;
+  height: 25px;
+  color: #2563eb;
+}
+
+.offers-stat span,
+.offers-stat strong {
+  display: block;
+}
+
+.offers-stat span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.offers-stat strong {
+  margin-top: 4px;
+  font-size: 23px;
+}
+
+.offers-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.offers-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0 12px;
+}
+
+.offers-search svg {
+  color: #64748b;
+}
+
+.offers-search input {
+  width: 100%;
+  padding: 11px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+}
+
+.offers-toolbar select,
+.offers-modal input,
+.offers-modal select,
+.offers-modal textarea {
+  width: 100%;
+  padding: 10px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  color: #172033;
+  box-sizing: border-box;
+}
+
+.offers-toolbar > select {
+  width: 170px;
+}
+
+.offers-table-container {
+  overflow-x: auto;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.offers-table {
+  width: 100%;
+  min-width: 1000px;
+  border-collapse: collapse;
+}
+
+.offers-table th,
+.offers-table td {
+  padding: 14px 15px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  font-size: 13px;
+}
+
+.offers-table th {
+  background: #f8fafc;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.offers-table td strong,
+.offers-table td small {
+  display: block;
+}
+
+.offers-table td small {
+  margin-top: 5px;
+  color: #64748b;
+}
+
+.offers-salary {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.offers-empty {
+  text-align: center !important;
+  padding: 35px !important;
+  color: #64748b;
+}
+
+.offers-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.offers-status.draft {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.offers-status.sent {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.offers-status.accepted {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.offers-status.declined,
+.offers-status.withdrawn,
+.offers-status.expired {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.offers-send-btn {
+  padding: 7px 10px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 12px;
+}
+
+.offers-send-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.offers-no-action {
+  color: #94a3b8;
+}
+
+.offers-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+
+.offers-alert.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.offers-alert.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.offers-alert button,
+.offers-modal-header button {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+}
+
+.offers-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgb(15 23 42 / 55%);
+}
+
+.offers-modal {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 23px;
+  box-sizing: border-box;
+  border-radius: 13px;
+  background: white;
+}
+
+.offers-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.offers-modal-header h2 {
+  margin: 0;
+}
+
+.offers-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.offers-modal label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.offers-modal label small {
+  color: #64748b;
+  font-weight: 400;
+}
+
+.offers-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.offers-form-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1e40af;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.offers-form-note svg {
+  flex-shrink: 0;
+}
+
+.offers-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+@media (max-width: 800px) {
+  .offers-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .job-offers-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .offers-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .offers-toolbar > select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .job-offers-page {
+    padding: 14px;
+  }
+
+  .offers-stat-grid,
+  .offers-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .offers-modal {
+    padding: 16px;
+  }
+}

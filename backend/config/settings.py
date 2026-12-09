@@ -58,6 +58,8 @@ INSTALLED_APPS = [
     'payroll',
     'finance',
     'banking',
+    "recruitment",
+    'crm',
 ]
 
 MIDDLEWARE = [

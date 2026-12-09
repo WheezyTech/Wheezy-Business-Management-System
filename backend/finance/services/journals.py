@@ -72,7 +72,7 @@ def post_journal_entry(entry_id, user, *, allow_system_accounts=False):
             and not allow_system_accounts
         ):
             raise ValidationError(
-                f"Account {line.account.code} does not allow manual journal entries."
+                f"Account {line.account.name} does not allow manual journal entries."
             )
 
         if line.debit < 0 or line.credit < 0:

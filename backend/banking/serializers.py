@@ -1,3 +1,4 @@
+from decimal import Decimal
 
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
@@ -369,7 +370,7 @@ class ReconciliationAdjustmentCreateSerializer(serializers.Serializer):
     amount = serializers.DecimalField(
         max_digits=16,
         decimal_places=2,
-        min_value=0.01,
+        min_value=Decimal("0.01"),
     )
     journal_line_id = serializers.UUIDField(required=False)
     counter_account_id = serializers.UUIDField(required=False)

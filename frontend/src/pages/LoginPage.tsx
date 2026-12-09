@@ -13,12 +13,7 @@ export default function LoginPage() {
   const [submitting, setSubmitting] = useState(false);
 
   if (user) {
-    return (
-      <Navigate
-        to={user.is_staff ? "/admin-dashboard" : "/employee"}
-        replace
-      />
-    );
+    return <Navigate to="/dashboard" replace />;
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -52,7 +47,7 @@ export default function LoginPage() {
 
         <div className="login-heading">
           <h2>Welcome back</h2>
-          <p>Sign in to access your employee portal.</p>
+          <p>Sign in to access your role dashboard.</p>
         </div>
 
         {error && <div className="error-message">{error}</div>}

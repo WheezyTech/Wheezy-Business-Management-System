@@ -34,6 +34,22 @@ ROLES = {
 
 
 # Permission format: codename -> (module, display name)
+CRM_PERMISSIONS = [
+    ("crm_account_view", "View CRM accounts"),
+    ("crm_account_manage", "Manage CRM accounts"),
+    ("crm_lead_view", "View CRM leads"),
+    ("crm_lead_manage", "Manage CRM leads"),
+    ("crm_lead_convert", "Convert qualified leads"),
+    ("crm_contact_view", "View CRM contacts"),
+    ("crm_contact_manage", "Manage CRM contacts"),
+    ("crm_opportunity_view", "View sales opportunities"),
+    ("crm_opportunity_manage", "Manage sales opportunities"),
+    ("crm_activity_view", "View CRM activities"),
+    ("crm_activity_manage", "Manage CRM activities"),
+    ("crm_followup_view", "View CRM follow-ups"),
+    ("crm_followup_manage", "Manage CRM follow-ups"),
+]
+
 PERMISSIONS = {
     "dashboard_view": ("dashboard", "View dashboard"),
 
@@ -63,6 +79,11 @@ PERMISSIONS = {
     "client_view": ("crm", "View clients"),
     "client_manage": ("crm", "Manage clients"),
 
+    **{
+        codename: ("crm", name)
+        for codename, name in CRM_PERMISSIONS
+    },
+
     "support_view": ("support", "View support tickets"),
     "support_manage": ("support", "Manage support tickets"),
 
@@ -86,6 +107,7 @@ ROLE_PERMISSIONS = {
         "finance_view",
         "client_view",
         "report_view",
+        *[codename for codename, _ in CRM_PERMISSIONS],
     ],
 
     "COO": [
@@ -182,6 +204,7 @@ ROLE_PERMISSIONS = {
         "client_view",
         "client_manage",
         "report_view",
+        *[codename for codename, _ in CRM_PERMISSIONS],
     ],
 
     "SUPPORT_AGENT": [

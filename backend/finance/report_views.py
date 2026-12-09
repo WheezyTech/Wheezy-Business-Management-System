@@ -52,7 +52,7 @@ def parse_report_date(value, field_name):
 
     try:
         return date.fromisoformat(value)
-    except ValueError:
+    except (TypeError, ValueError):
         raise DRFValidationError({
             field_name: "Use YYYY-MM-DD date format."
         })

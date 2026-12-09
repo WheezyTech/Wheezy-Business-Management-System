@@ -7,6 +7,7 @@ import {
   Receipt,
   FileSpreadsheet,
   Landmark,
+  Building2,
 } from "lucide-react";
 
 const links = [
@@ -24,6 +25,13 @@ const links = [
     to: "/finance/bank-reconciliation",
     label: "Bank Reconciliation",
     icon: Landmark,
+  },
+  { to: "/banking", label: "Banking Dashboard", icon: Landmark },
+  { to: "/banking/accounts", label: "Bank Accounts", icon: Building2 },
+  {
+    to: "/banking/statements",
+    label: "Bank Statements",
+    icon: FileSpreadsheet,
   },
 ];
 

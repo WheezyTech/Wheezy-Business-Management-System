@@ -195,22 +195,22 @@ urlpatterns = [
 
     # Financial reports
     path(
-        "reports/general-ledger/",
+        "reports/legacy/general-ledger/",
         GeneralLedgerView.as_view(),
         name="general-ledger",
     ),
     path(
-        "reports/trial-balance/",
+        "reports/legacy/trial-balance/",
         TrialBalanceView.as_view(),
         name="trial-balance",
     ),
     path(
-        "reports/profit-and-loss/",
+        "reports/legacy/profit-and-loss/",
         ProfitAndLossView.as_view(),
         name="profit-and-loss",
     ),
     path(
-        "reports/balance-sheet/",
+        "reports/legacy/balance-sheet/",
         BalanceSheetView.as_view(),
         name="balance-sheet",
     ),
@@ -250,7 +250,7 @@ urlpatterns = [
     ),
 ]
 
-from finance.views.reports import (
+from finance.report_views import (
     TrialBalanceReportView,
     GeneralLedgerReportView,
     ProfitAndLossReportView,

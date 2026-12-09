@@ -1,8 +1,8 @@
 import {
   Users,
+  LayoutDashboard,
   Wallet,
   BriefcaseBusiness,
-  UserRoundSearch,
   Laptop,
   ShieldCheck,
   BarChart3,
@@ -11,6 +11,8 @@ import {
   Headset,
   Building2,
   CalendarDays,
+  FileText,
+  UserCheck,
   LogOut,
   Banknote,
 } from "lucide-react";
@@ -49,10 +51,10 @@ const modules = [
     path: "/crm",
   },
   {
-    title: "Recruitment",
-    description: "Job vacancies, applications and candidates.",
-    icon: UserRoundSearch,
-    path: "/recruitment",
+    title: "Vacancy Management",
+    description: "Draft, review and publish company job vacancies.",
+    icon: BriefcaseBusiness,
+    path: "/recruitment/jobs",
   },
   {
     title: "IT & Assets",
@@ -111,9 +113,28 @@ export default function AdminDashboard() {
             <Banknote size={18} /> Payroll Reconciliation
           </a>
           <a href="/projects"><FolderKanban size={18} /> Projects</a>
-          <a href="/crm"><Building2 size={18} /> Clients & CRM</a>
+          <a href="/crm">
+            <LayoutDashboard size={18} /> CRM Dashboard
+          </a>
+          <a href="/crm/manage">
+            <Users size={18} /> CRM Management
+          </a>
           <a href="/finance"><Wallet size={18} /> Finance &amp; Accounting</a>
-          <a href="/recruitment"><UserRoundSearch size={18} /> Recruitment</a>
+          <a href="/recruitment/jobs">
+            <BriefcaseBusiness size={18} /> Vacancy Management
+          </a>
+          <a href="/recruitment/applications">
+            <FileText size={18} /> Applications
+          </a>
+          <a href="/recruitment/interviews">
+            <CalendarDays size={18} /> Interview Management
+          </a>
+          <a href="/recruitment/offers">
+            <FileText size={18} /> Job Offers
+          </a>
+          <a href="/recruitment/onboarding">
+            <UserCheck size={18} /> Recruitment Onboarding
+          </a>
           <a href="/assets"><Laptop size={18} /> IT & Assets</a>
           <a href="/reports"><BarChart3 size={18} /> Reports</a>
           <a href="/settings"><Settings size={18} /> Settings</a>

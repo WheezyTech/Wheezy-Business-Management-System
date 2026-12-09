@@ -15,6 +15,18 @@ export interface WBMSUser {
   last_name?: string;
   full_name?: string;
   is_staff: boolean;
+  roles?: string[];
+  role_assignments?: WBMSRoleAssignment[];
+}
+
+export interface WBMSRoleAssignment {
+  id: string;
+  role: string;
+  role_name: string;
+  role_code: string;
+  company: string | null;
+  company_name: string | null;
+  assigned_at: string;
 }
 
 interface AuthContextType {

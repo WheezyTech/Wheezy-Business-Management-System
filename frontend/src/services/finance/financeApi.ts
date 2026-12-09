@@ -284,7 +284,7 @@ export const getGeneralLedger = async (
   params: FinancialReportParams
 ) => {
   const response = await api.get(
-    "/finance/reports/general-ledger/",
+    "/finance/reports/legacy/general-ledger/",
     { params }
   );
   return response.data;
@@ -294,7 +294,7 @@ export const getTrialBalance = async (
   params: FinancialReportParams
 ) => {
   const response = await api.get(
-    "/finance/reports/trial-balance/",
+    "/finance/reports/legacy/trial-balance/",
     { params }
   );
   return response.data;
@@ -304,7 +304,7 @@ export const getProfitAndLoss = async (
   params: FinancialReportParams
 ) => {
   const response = await api.get(
-    "/finance/reports/profit-and-loss/",
+    "/finance/reports/legacy/profit-and-loss/",
     { params }
   );
   return response.data;
@@ -314,7 +314,7 @@ export const getBalanceSheet = async (
   params: FinancialReportParams
 ) => {
   const response = await api.get(
-    "/finance/reports/balance-sheet/",
+    "/finance/reports/legacy/balance-sheet/",
     { params }
   );
   return response.data;

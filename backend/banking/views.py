@@ -99,11 +99,15 @@ class BankAccountListCreateView(BankingPermissionMixin, generics.ListCreateAPIVi
 
     def get_queryset(self):
         permission = self.permission_map[self.request.method]
-        return self.scope_queryset(
+        queryset = self.scope_queryset(
             BankAccount.objects.select_related("company", "ledger_account"),
             permission,
             "company_id",
         )
+        company_id = self.request.query_params.get("company_id")
+        if company_id:
+            queryset = queryset.filter(company_id=company_id)
+        return queryset
 
     def perform_create(self, serializer):
         company = serializer.validated_data["company"]
@@ -146,11 +150,17 @@ class BankStatementListCreateView(BankingPermissionMixin, generics.ListCreateAPI
 
     def get_queryset(self):
         permission = self.permission_map[self.request.method]
-        return self.scope_queryset(
+        queryset = self.scope_queryset(
             BankStatement.objects.select_related("bank_account"),
             permission,
             "bank_account__company_id",
         )
+        company_id = self.request.query_params.get("company_id")
+        if company_id:
+            queryset = queryset.filter(
+                bank_account__company_id=company_id,
+            )
+        return queryset
 
     def perform_create(self, serializer):
         bank_account = serializer.validated_data["bank_account"]
@@ -169,11 +179,17 @@ class BankStatementDetailView(BankingPermissionMixin, generics.RetrieveUpdateDes
 
     def get_queryset(self):
         permission = self.permission_map[self.request.method]
-        return self.scope_queryset(
+        queryset = self.scope_queryset(
             BankStatement.objects.select_related("bank_account"),
             permission,
             "bank_account__company_id",
         )
+        company_id = self.request.query_params.get("company_id")
+        if company_id:
+            queryset = queryset.filter(
+                bank_account__company_id=company_id,
+            )
+        return queryset
 
     def perform_destroy(self, instance):
         if instance.status != BankStatement.Status.DRAFT:

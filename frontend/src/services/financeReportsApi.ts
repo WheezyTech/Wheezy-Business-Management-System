@@ -1,5 +1,5 @@
 
-import api from "./api";
+import api from "../lib/api";
 
 export type FinanceReportType =
   | "trial-balance"
@@ -26,7 +26,7 @@ export interface ReportFilters {
 
 export async function getFinanceAccounts(companyId: string) {
   const response = await api.get("/finance/accounts/", {
-    params: { company_id: companyId },
+    params: { company: companyId },
   });
 
   const payload = response.data;

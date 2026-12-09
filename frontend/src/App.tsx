@@ -1,10 +1,16 @@
 
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  useOutletContext,
+} from "react-router-dom";
+import { lazy, Suspense } from "react";
 import BankReconciliationPage from "./pages/finance/BankReconciliationPage";
-import { AuthProvider, useAuth } from "./auth/AuthContext";
+import { AuthProvider } from "./auth/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import LoginPage from "./pages/LoginPage";
-import AdminDashboard from "./pages/AdminDashboard";
 import EmployeeDashboard from "./pages/EmployeeDashboard";
 import EmployeeManagementPage from "./pages/EmployeeManagementPage";
 import PayrollDashboard from "./payroll/PayrollDashboard";
@@ -13,7 +19,9 @@ import PayrollRuns from "./payroll/PayrollRuns";
 import MyPayslips from "./payroll/MyPayslips";
 import PayrollPayments from "./payroll/PayrollPayments";
 import PayrollReconciliation from "./payroll/PayrollReconciliation";
+import BankAccountsPage from "./pages/banking/BankAccountsPage";
 import BankingDashboardPage from "./pages/banking/BankingDashboardPage";
+import BankStatementsPage from "./pages/banking/BankStatementsPage";
 import ChartOfAccounts from "./pages/finance/ChartOfAccounts";
 import FinanceCompanyRoute from "./pages/finance/FinanceCompanyRoute";
 import FinanceDashboardPage from "./pages/finance/FinanceDashboardPage";
@@ -22,17 +30,70 @@ import FinancePageRoute from "./pages/finance/FinancePageRoute";
 import FinanceReportsPage from "./pages/finance/FinanceReportsPage";
 import FiscalPeriods from "./pages/finance/FiscalPeriods";
 import JournalManagement from "./pages/finance/JournalManagement";
+import CRMDashboardPage from "./pages/crm/CRMDashboardPage";
+import CRMWorkspacePage from "./pages/crm/CRMWorkspacePage";
+
+const RoleDashboardPage = lazy(() => import("./pages/RoleDashboardPage"));
+const RecruitmentJobsPage = lazy(
+  () => import("./pages/recruitment/RecruitmentJobsPage")
+);
+const RecruitmentApplicationsPage = lazy(
+  () => import("./pages/recruitment/RecruitmentApplicationsPage")
+);
+const InterviewManagementPage = lazy(
+  () => import("./pages/recruitment/InterviewManagementPage")
+);
+const JobOffersPage = lazy(
+  () => import("./pages/recruitment/JobOffersPage")
+);
+const RecruitmentOnboardingPage = lazy(
+  () => import("./pages/recruitment/RecruitmentOnboardingPage")
+);
+
+function RecruitmentJobsRoute() {
+  const companyId = useOutletContext<string>();
+  return <RecruitmentJobsPage companyId={companyId} />;
+}
+
+function RecruitmentApplicationsRoute() {
+  const companyId = useOutletContext<string>();
+  return <RecruitmentApplicationsPage companyId={companyId} />;
+}
+
+function InterviewManagementRoute() {
+  const companyId = useOutletContext<string>();
+  return <InterviewManagementPage companyId={companyId} />;
+}
+
+function JobOffersRoute() {
+  const companyId = useOutletContext<string>();
+  return <JobOffersPage companyId={companyId} />;
+}
+
+function RecruitmentOnboardingRoute() {
+  const companyId = useOutletContext<string>();
+  return <RecruitmentOnboardingPage companyId={companyId} />;
+}
 
 function AppRoutes() {
-  const { user } = useAuth();
-
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
 
       <Route element={<ProtectedRoute />}>
+        <Route
+          path="/dashboard"
+          element={
+            <Suspense fallback={<div className="loading-screen">Loading dashboard...</div>}>
+              <RoleDashboardPage />
+            </Suspense>
+          }
+        />
         <Route path="/employee" element={<EmployeeDashboard />} />
-        <Route path="/admin-dashboard" element={<AdminDashboard />} />
+        <Route
+          path="/admin-dashboard"
+          element={<Navigate to="/dashboard" replace />}
+        />
         <Route path="/hr" element={<EmployeeManagementPage />} />
         <Route path="/payroll" element={<PayrollDashboard />} />
         <Route path="/payroll/periods" element={<PayrollPeriods />} />
@@ -78,19 +139,103 @@ function AppRoutes() {
             path="/banking"
             element={<FinancePageRoute page={BankingDashboardPage} />}
           />
+          <Route
+            path="/banking/accounts"
+            element={<FinancePageRoute page={BankAccountsPage} />}
+          />
+          <Route
+            path="/banking/statements"
+            element={<FinancePageRoute page={BankStatementsPage} />}
+          />
+          <Route
+            path="/crm"
+            element={<FinancePageRoute page={CRMDashboardPage} />}
+          />
+          <Route
+            path="/crm/manage"
+            element={<FinancePageRoute page={CRMWorkspacePage} />}
+          />
+          <Route
+            path="/recruitment/jobs"
+            element={
+              <Suspense
+                fallback={
+                  <div className="loading-screen">
+                    Loading vacancy management...
+                  </div>
+                }
+              >
+                <RecruitmentJobsRoute />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/recruitment/applications"
+            element={
+              <Suspense
+                fallback={
+                  <div className="loading-screen">
+                    Loading recruitment applications...
+                  </div>
+                }
+              >
+                <RecruitmentApplicationsRoute />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/recruitment/interviews"
+            element={
+              <Suspense
+                fallback={
+                  <div className="loading-screen">
+                    Loading interview management...
+                  </div>
+                }
+              >
+                <InterviewManagementRoute />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/recruitment/offers"
+            element={
+              <Suspense
+                fallback={
+                  <div className="loading-screen">Loading job offers...</div>
+                }
+              >
+                <JobOffersRoute />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/recruitment/onboarding"
+            element={
+              <Suspense
+                fallback={
+                  <div className="loading-screen">
+                    Loading recruitment onboarding...
+                  </div>
+                }
+              >
+                <RecruitmentOnboardingRoute />
+              </Suspense>
+            }
+          />
         </Route>
         <Route
           path="/"
           element={
             <Navigate
-              to={user?.is_staff ? "/admin-dashboard" : "/employee"}
+              to="/dashboard"
               replace
             />
           }
         />
       </Route>
 
-      <Route path="*" element={<Navigate to="/employee" replace />} />
+      <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
   );
 }

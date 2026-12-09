@@ -4,11 +4,10 @@ import { Link } from "react-router-dom";
 import {
   Banknote,
   Building2,
+  BarChart3,
   FileSpreadsheet,
-  FileText,
   RefreshCw,
   Scale,
-  Upload,
 } from "lucide-react";
 
 import {
@@ -131,27 +130,27 @@ export default function BankingDashboardPage({ companyId }: Props) {
   const shortcuts = [
     {
       title: "Bank Accounts",
-      description: "Manage company bank accounts and ledger links.",
+      description: "Manage registered company bank accounts.",
       path: "/banking/accounts",
       icon: Building2,
     },
     {
       title: "Bank Statements",
-      description: "Create, view and manage bank statements.",
+      description: "Create statements and import CSV transactions.",
       path: "/banking/statements",
-      icon: FileText,
-    },
-    {
-      title: "Import Statements",
-      description: "Upload bank statement CSV files.",
-      path: "/banking/statements",
-      icon: Upload,
+      icon: FileSpreadsheet,
     },
     {
       title: "Reconciliation",
-      description: "Match transactions and compare balances.",
+      description: "Match statement transactions against ledger entries.",
       path: "/finance/bank-reconciliation",
       icon: Scale,
+    },
+    {
+      title: "Financial Reports",
+      description: "View financial statements and accounting reports.",
+      path: "/finance/reports",
+      icon: BarChart3,
     },
   ];
 
